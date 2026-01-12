@@ -1,0 +1,119 @@
+{
+  "_description": "Configuration for Abaqus comparison - uses EXPECTED material values",
+  "beam": {
+    "b": 150.0,
+    "h": 250.0,
+    "span_L": 3000.0,
+    "end_offset": 100.0,
+    "cover": 25.0,
+    "nfY": 24,
+    "nfZ": 20
+  },
+  "plate": {
+    "t_top": 3.0,
+    "t_side": 3.0,
+    "plate_length": 600.0,
+    "eps_u_plate": 0.15
+  },
+  "materials": {
+    "fc": 40.0,
+    "fy": 500.0,
+    "fy_plate": 355.0,
+    "Es": 200000.0,
+    "Es_plate": 200000.0,
+    "Es_bolt": 210000.0,
+    "b_steel": 0.01,
+    "b_plate": 0.01,
+    "b_bolt": 0.005,
+    "R0": 18.0,
+    "cR1": 0.925,
+    "cR2": 0.15,
+    "nu_c": 0.2,
+    "values_type": "expected",
+    "_comment": "EXPECTED values: fc×1.30, fy_rebar×1.17, fy_plate×1.10, fy_bolt×1.10"
+  },
+  "rebar": {
+    "hogging": {
+      "top_layers": [
+        {
+          "n": 2,
+          "dia": 20.0
+        }
+      ],
+      "bottom_layers": [
+        {
+          "n": 2,
+          "dia": 10.0
+        }
+      ],
+      "length_mm": 1200
+    },
+    "sagging": {
+      "top_layers": [
+        {
+          "n": 2,
+          "dia": 10.0
+        }
+      ],
+      "bottom_layers": [
+        {
+          "n": 2,
+          "dia": 20.0
+        }
+      ],
+      "length_mm": 1900
+    },
+    "discontinuity": {
+      "bottom_rebar_gap_mm": 80.0,
+      "top_rebar_gap_mm": 0.0,
+      "_notes": "Adjust these values to match Abaqus model!"
+    }
+  },
+  "connection": {
+    "web_bolts": {
+      "edge_x": 50.0,
+      "pitch_x": 80.0,
+      "gage_y": 100.0,
+      "pattern": [
+        2,
+        2,
+        2
+      ]
+    },
+    "top_anchors": {
+      "edge_x": 60.0,
+      "pitch_x": 120.0,
+      "gage_z": 70.0,
+      "pattern": [
+        2
+      ]
+    },
+    "contact": {
+      "enabled": true,
+      "k_normal": 1000000.0,
+      "friction_coef": 0.4,
+      "k_tangent": 100000.0,
+      "gap_tolerance": 0.0,
+      "spacing": 50.0,
+      "pretension_contact_ratio": 0.3
+    }
+  },
+  "analysis": {
+    "n_elem_per_span": 12,
+    "max_steps": 2000,
+    "dU_mm": -0.05,
+    "target_disp_mm": -50,
+    "tolerance": 0.001,
+    "max_iter": 500,
+    "load_span": "Both",
+    "control_node": "Auto",
+    "guided_loading": true,
+    "geom_transf": "PDelta",
+    "include_shear_deformation": false,
+    "validation_mode": false,
+    "hog_zone_ratio": 0.15
+  },
+  "opensees": {
+    "exe": ""
+  }
+}
